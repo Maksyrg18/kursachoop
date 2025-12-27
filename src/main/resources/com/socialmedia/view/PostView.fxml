@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.socialmedia.controller.PostController"
+      spacing="15" style="-fx-padding: 20;">
+
+    <Label fx:id="postTitleLabel" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <TextArea fx:id="postContentArea" editable="false" prefHeight="150"
+              style="-fx-font-size: 14px;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label fx:id="likesCountLabel" style="-fx-font-size: 14px; -fx-text-fill: #e74c3c;"/>
+        <Label fx:id="commentsCountLabel" style="-fx-font-size: 14px; -fx-text-fill: #3498db;"/>
+        <Label fx:id="viewsCountLabel" style="-fx-font-size: 14px; -fx-text-fill: #95a5a6;"/>
+    </HBox>
+
+    <HBox spacing="10">
+        <Button text="❤ Лайк" onAction="#likePost" style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+        <Button text="💬 Комментировать" onAction="#showCommentDialog" style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+        <Button text="Назад" onAction="#goBack" style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+    </HBox>
+
+    <Label text="Комментарии:" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+    <ListView fx:id="commentsListView" prefHeight="200"/>
+
+</VBox>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.socialmedia.controller.AllUsersController"
+      spacing="15" style="-fx-padding: 20;">
+
+    <Label text="👥 Все пользователи" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <ListView fx:id="allUsersListView" prefHeight="300"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Закрыть" onAction="#closeWindow" style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+    </HBox>
+
+</VBox>

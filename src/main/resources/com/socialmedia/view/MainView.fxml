@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.socialmedia.controller.MainController">
+
+    <top>
+        <HBox style="-fx-background-color: #3498db; -fx-padding: 15;" spacing="20" alignment="CENTER_LEFT">
+            <Label fx:id="usernameLabel" text="Гость" style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <HBox spacing="10">
+                <Label fx:id="followersCountLabel" text="Подписчики: 0" style="-fx-text-fill: white;"/>
+                <Label fx:id="followingCountLabel" text="Подписки: 0" style="-fx-text-fill: white;"/>
+            </HBox>
+            <Button text="Обновить" onAction="#refreshAll"
+                    style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-size: 12px;"
+                    prefWidth="80"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 15;" prefWidth="220">
+            <Label text="Меню" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+            <Button text="Новый пост" onAction="#showCreatePost"
+                    style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-size: 12px;"
+                    maxWidth="Infinity" prefHeight="35"/>
+
+            <Button text="Мой профиль" onAction="#showProfile"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 12px;"
+                    maxWidth="Infinity" prefHeight="35"/>
+
+            <Button text="Статистика" onAction="#showStatistics"
+                    style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-size: 12px;"
+                    maxWidth="Infinity" prefHeight="35"/>
+
+            <Button text="Все пользователи" onAction="#showAllUsers"
+                    style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-size: 12px;"
+                    maxWidth="Infinity" prefHeight="35"/>
+
+            <Button text="Выйти" onAction="#logout"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 12px;"
+                    maxWidth="Infinity" prefHeight="35"/>
+
+            <Separator style="-fx-padding: 10 0 5 0;"/>
+
+            <Label text="Уведомления" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+            <Button text="Пометить прочитанными" onAction="#markAllAsRead"
+                    maxWidth="Infinity" prefHeight="30"
+                    style="-fx-font-size: 11px; -fx-padding: 5;"/>
+
+            <ListView fx:id="notificationsListView" prefHeight="180"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10" style="-fx-padding: 15;">
+            <Label text="Лента постов" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 0 0 10 0;">
+                <TextArea fx:id="newPostTextArea" promptText="Что у вас нового?"
+                          prefHeight="70" prefWidth="350"
+                          style="-fx-font-size: 12px;"/>
+
+                <Button text="Опубликовать" onAction="#createNewPost"
+                        style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-size: 12px;"
+                        prefHeight="35" prefWidth="100"/>
+            </HBox>
+
+            <!-- КНОПКИ С ПРАВИЛЬНЫМИ РАЗМЕРАМИ -->
+            <HBox spacing="8" style="-fx-padding: 0 0 10 0;">
+                <!-- Первая строка кнопок -->
+                <VBox spacing="5">
+                    <HBox spacing="8">
+                        <Button text="Все посты" onAction="#showAllPosts"
+                                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 11px;"
+                                prefWidth="90" prefHeight="30"/>
+
+                        <Button text="Мои посты" onAction="#showMyPosts"
+                                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 11px;"
+                                prefWidth="90" prefHeight="30"/>
+
+                        <Button text="Популярные" onAction="#showTrendingPosts"
+                                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 11px;"
+                                prefWidth="90" prefHeight="30"/>
+                    </HBox>
+
+                    <!-- Вторая строка кнопок -->
+                    <HBox spacing="8">
+                        <Button text="Лайкнуть пост" onAction="#likeSelectedPost"
+                                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 11px;"
+                                prefWidth="120" prefHeight="30"/>
+
+                        <Button text="Анализ ER" onAction="#showMathematicalAnalysis"
+                                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 11px;"
+                                prefWidth="90" prefHeight="30"/>
+
+                        <Button text="Прогноз поста" onAction="#showPostEngagementDetails"
+                                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 11px;"
+                                prefWidth="100" prefHeight="30"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+
+            <ListView fx:id="postsListView" prefHeight="400"/>
+        </VBox>
+    </center>
+
+    <right>
+        <VBox spacing="10" style="-fx-background-color: #f8f9fa; -fx-padding: 15;" prefWidth="320">
+            <HBox spacing="8" alignment="CENTER">
+                <Label text="Рекомендуемые пользователи" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Button text="↻" onAction="#refreshSuggestedUsers"
+                        style="-fx-background-color: transparent; -fx-font-size: 14px;"
+                        prefWidth="30" prefHeight="30"/>
+            </HBox>
+
+            <ListView fx:id="suggestedUsersListView" prefHeight="180"/>
+
+            <Separator style="-fx-padding: 10 0;"/>
+
+            <HBox spacing="8" alignment="CENTER">
+                <Label text="Статистика" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Button text="↻" onAction="#refreshStatistics"
+                        style="-fx-background-color: transparent; -fx-font-size: 14px;"
+                        prefWidth="30" prefHeight="30"/>
+            </HBox>
+
+            <ScrollPane fitToWidth="true" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER" prefHeight="280">
+                <VBox fx:id="statisticsBox" spacing="8" style="-fx-padding: 8;"/>
+            </ScrollPane>
+        </VBox>
+    </right>
+
+</BorderPane>
